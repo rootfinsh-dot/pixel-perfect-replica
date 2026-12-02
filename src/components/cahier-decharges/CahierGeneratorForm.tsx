@@ -1,16 +1,37 @@
 import { useState } from "react";
-import { Sparkles, FileText, Loader2, Send } from "lucide-react";
+import { Sparkles, FileText, Loader2, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+const PRESET_PROJECTS = [
+  {
+    title: "Construction d'un bâtiment tertiaire R+3",
+    description: "Immeuble de bureaux basse consommation, structure poteaux-poutres béton armé, façade mur-rideau vitrée, respect de la RE2020 et des normes accessibilité PMR."
+  },
+  {
+    title: "Rénovation thermique d'une copropriété 40 logements",
+    description: "Isolation thermique par l'extérieur (ITE) en laine de roche, remplacement des menuiseries extérieures double vitrage PVC, réfection de la ventilation (VCF)."
+  },
+  {
+    title: "Création d'un espace commercial ERP de 5e catégorie",
+    description: "Aménagement intérieur d'un local commercial de 150m², cloisons phoniques, installation électrique aux normes NF C 15-100, système de sécurité incendie et éclairage de balisage."
+  }
+];
+
 export function CahierGeneratorForm({ onGenerated }: { onGenerated: (data: any) => void }) {
   const [projectTitle, setProjectTitle] = useState("");
   const [projectDescription, setProjectDescription] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const handlePresetSelect = (preset: typeof PRESET_PROJECTS[0]) => {
+    setProjectTitle(preset.title);
+    setProjectDescription(preset.description);
+    setError(null);
+  };
 
   const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,10 +75,28 @@ Assure-toi d'inclure toutes les normes techniques réglementaires (DTU, Eurocode
   return (
     <Card className="border-primary/20 shadow-sm">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-primary">
-          <Sparkles className="h-5 w-5" />
-          Générateur de Cahier des Charges par IA (Normes & DTU)
-        </CardTitle>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <CardTitle className="flex items-center gap-2 text-primary">
+            <Sparkles className="h-5 w-5" />
+            Générateur de Cahier des Charges par IA (Normes & DTU)
+          </CardTitle>
+          <div className="flex flex-wrap gap-1.5">
+            <span className="text-xs text-muted-foreground self-center mr-1">Exemples rapides :</span>
+            {PRESET_PROJECTS.map((preset, idx) => (
+              <Button
+                key={idx}
+                variant="outline"
+                size="sm"
+                className="text-xs h-7 px-2"
+                onClick={() => handlePresetSelect(preset)}
+                disabled={loading}
+              >
+                <Wand2 className="h-3 w-3 mr-1 text-primary" />
+                {preset.title.split(" ")[0]} {preset.title.split(" ")[1]}...
+              </Button>
+            ))}
+          </div>
+        </div>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleGenerate} className="space-y-4">
