@@ -89,9 +89,7 @@ export function PaymentGateways({ selectedPlan, planPrice }: PaymentGatewaysProp
             >
               {loadingProvider === "paypal" ? (
                 "Redirection vers PayPal..."
-              >
-              </> : (
-                <>
+</ : (                <>
                   Payer avec PayPal
                   <ExternalLink className="h-4 w-4 ml-2" />
                 </>
